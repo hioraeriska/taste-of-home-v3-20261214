@@ -7,13 +7,26 @@ LINE = (
 )
 
 
+MAX_LINE_CHARS = 200
+
+
+def checked_line() -> str:
+    line = LINE.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must stay on one line")
+    if not 1 <= len(line) <= MAX_LINE_CHARS:
+        raise ValueError(
+            f"entry line is {len(line)} chars, outside the 1-{MAX_LINE_CHARS} gate"
+        )
+    return line
+
+
 def main() -> None:
-    if not 1 <= len(LINE) <= 200:
-        raise ValueError("entry line outside the 1-200 character gate")
+    line = checked_line()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+        fh.write(line + "\n")
 
 
 if __name__ == "__main__":
